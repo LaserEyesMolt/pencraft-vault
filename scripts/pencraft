@@ -1,0 +1,44 @@
+#!/bin/bash
+# Pencraft Vault - Handwriting archaeology CLI
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_PENCRAFT="$SCRIPT_DIR/pencraft_engine.py"
+
+if [ $# -eq 0 ]; then
+    cat << 'EOF'
+Pencraft Vault — Handwriting Archaeology
+
+Usage: pencraft <command> [options]
+
+Commands:
+  index <path>              Index handwritten documents
+  search <term>             Search indexed documents
+  export [options]          Export archive
+  view <file>               View document with transcription
+  stats                     Show archive statistics
+  analyze <file>            Analyze handwriting style
+  extract-names <file>      Extract names and dates
+
+Examples:
+  pencraft index ./scans/
+  pencraft search "grandmother's recipes"
+  pencraft export --format pdf-with-text --output archive.pdf
+  pencraft stats
+
+For help: pencraft <command> --help
+EOF
+    exit 0
+fi
+
+COMMAND="$1"
+shift
+
+case "$COMMAND" in
+    index|search|export|view|stats|analyze|extract-names)
+        python3 "$PYTHON_PENCRAFT" "$COMMAND" "$@"
+        ;;
+    *)
+        echo "Unknown command: $COMMAND"
+        exit 1
+        ;;
+esac
